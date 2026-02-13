@@ -1,0 +1,639 @@
+/* static/style.css - VERSÃO PREMIUM */
+
+/* Importando fontes incríveis */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
+
+/* Reset e estilos base com efeito de vidro */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #FF9A9E;
+    --secondary: #764ba2;
+    --accent: #FFD700;
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(45deg, #FF9A9E 0%, #FAD0C4 50%, #FFD1D1 100%);
+    --gradient-3: radial-gradient(circle at 30% 30%, #FF9A9E, #764ba2);
+    --shadow-sm: 0 5px 15px rgba(0,0,0,0.1);
+    --shadow-md: 0 15px 30px rgba(0,0,0,0.2);
+    --shadow-lg: 0 30px 60px rgba(0,0,0,0.3);
+    --shadow-glow: 0 0 30px rgba(255, 154, 158, 0.5);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--gradient-1);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fundo animado com partículas */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.2;
+    animation: floatParticle linear infinite;
+    user-select: none;
+    pointer-events: none;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(50vh) rotate(180deg) scale(1.5);
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Efeito de vidro premium */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Título principal com efeito 3D */
+h1 {
+    color: #fff;
+    font-size: 5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    position: relative;
+    animation: titleEntrance 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    text-align: center;
+    word-break: break-word;
+    text-shadow: 
+        0 1px 0 #ccc,
+        0 2px 0 #c9c9c9,
+        0 3px 0 #bbb,
+        0 4px 0 #b9b9b9,
+        0 5px 0 #aaa,
+        0 6px 1px rgba(0,0,0,.1),
+        0 0 5px rgba(0,0,0,.1),
+        0 1px 3px rgba(0,0,0,.3),
+        0 3px 5px rgba(0,0,0,.2),
+        0 5px 10px rgba(0,0,0,.25),
+        0 10px 10px rgba(0,0,0,.2),
+        0 20px 20px rgba(0,0,0,.15);
+}
+
+/* Anéis decorativos ao redor do título */
+h1::before, h1::after {
+    content: "🐱";
+    position: absolute;
+    font-size: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: rotateCat 4s linear infinite;
+    filter: drop-shadow(0 0 10px gold);
+}
+
+h1::before {
+    left: -80px;
+}
+
+h1::after {
+    right: -80px;
+}
+
+@keyframes rotateCat {
+    from {
+        transform: translateY(-50%) rotate(0deg);
+    }
+    to {
+        transform: translateY(-50%) rotate(360deg);
+    }
+}
+
+/* Formulário com design ultra moderno */
+form {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 50px;
+    border-radius: 60px 60px 30px 30px;
+    box-shadow: 
+        var(--shadow-lg),
+        0 0 0 15px rgba(255, 255, 255, 0.1),
+        0 0 0 30px rgba(255, 255, 255, 0.05);
+    margin-bottom: 30px;
+    position: relative;
+    animation: formEntrance 1s ease-out 0.3s both;
+    max-width: 600px;
+    width: 100%;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+form:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        var(--shadow-lg),
+        0 0 0 20px rgba(255, 255, 255, 0.15),
+        0 0 0 40px rgba(255, 255, 255, 0.05);
+}
+
+/* Orelhas 3D do gato */
+form::before, form::after {
+    content: "🐱";
+    position: absolute;
+    font-size: 80px;
+    top: -50px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+    animation: earWiggle 3s ease-in-out infinite;
+    text-shadow: 0 5px 0 rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+form::before {
+    left: 20px;
+    transform: rotate(-20deg) scaleX(-1);
+}
+
+form::after {
+    right: 20px;
+    transform: rotate(20deg);
+}
+
+@keyframes earWiggle {
+    0%, 100% { transform: rotate(-20deg) scaleX(-1) translateY(0); }
+    25% { transform: rotate(-25deg) scaleX(-1) translateY(-5px); }
+    75% { transform: rotate(-15deg) scaleX(-1) translateY(5px); }
+}
+
+form::after {
+    animation-name: earWiggleRight;
+}
+
+@keyframes earWiggleRight {
+    0%, 100% { transform: rotate(20deg) translateY(0); }
+    25% { transform: rotate(25deg) translateY(-5px); }
+    75% { transform: rotate(15deg) translateY(5px); }
+}
+
+/* Bigodes 3D */
+.whiskers {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.whiskers span {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fff, #fff, transparent);
+    top: 50%;
+    animation: whiskerMove 4s ease-in-out infinite;
+}
+
+.whiskers span:nth-child(1) {
+    left: -80px;
+    transform: rotate(-10deg);
+}
+
+.whiskers span:nth-child(2) {
+    left: -80px;
+    transform: rotate(10deg);
+    animation-delay: 0.5s;
+}
+
+.whiskers span:nth-child(3) {
+    right: -80px;
+    transform: rotate(170deg);
+    animation-delay: 1s;
+}
+
+.whiskers span:nth-child(4) {
+    right: -80px;
+    transform: rotate(190deg);
+    animation-delay: 1.5s;
+}
+
+@keyframes whiskerMove {
+    0%, 100% { opacity: 0.5; width: 100px; }
+    50% { opacity: 1; width: 120px; }
+}
+
+/* Campo de input premium */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 20px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    padding-left: 60px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    animation: pawPrint 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes pawPrint {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.2); }
+}
+
+input[type="text"]:focus {
+    outline: none;
+    background: white;
+    box-shadow: 
+        inset 0 2px 10px rgba(0,0,0,0.1),
+        0 0 30px var(--primary);
+    transform: translateY(-3px);
+}
+
+input[type="text"]:focus + .input-icon {
+    animation: none;
+    transform: translateY(-50%) scale(1.2) rotate(10deg);
+}
+
+/* Botão com efeito líquido */
+button {
+    background: var(--gradient-2);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+}
+
+button::before {
+    content: "🐱";
+    position: absolute;
+    left: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px;
+    transition: left 0.4s ease;
+    filter: drop-shadow(0 0 10px gold);
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+    left: 30px;
+}
+
+button:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    letter-spacing: 4px;
+}
+
+button:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Linha divisória com efeito arco-íris */
+hr {
+    border: none;
+    height: 5px;
+    background: linear-gradient(90deg, 
+        #ff0000, #ff7f00, #ffff00, #00ff00, 
+        #0000ff, #4b0082, #8f00ff, #ff0000);
+    background-size: 200% 100%;
+    width: 90%;
+    margin: 40px auto;
+    animation: rainbow 3s linear infinite, expandLine 1s ease-out;
+    border-radius: 5px;
+    box-shadow: var(--shadow-glow);
+}
+
+@keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+@keyframes expandLine {
+    0% { width: 0; opacity: 0; }
+    100% { width: 90%; opacity: 1; }
+}
+
+/* Container da imagem com efeito 3D */
+.image-container {
+    perspective: 1000px;
+    margin: 30px 0;
+    position: relative;
+}
+
+.imagem_gato {
+    max-width: 450px;
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+    box-shadow: var(--shadow-lg);
+    margin: 20px 0;
+    animation: catAppear 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    object-fit: cover;
+    aspect-ratio: 1/1;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    transform-style: preserve-3d;
+}
+
+.imagem_gato:hover {
+    transform: rotateY(10deg) rotateX(5deg) scale(1.1);
+    box-shadow: 
+        var(--shadow-lg),
+        0 0 50px var(--primary);
+    border-color: var(--accent);
+}
+
+/* Moldura animada ao redor da imagem */
+.image-frame {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 3px dashed transparent;
+    border-radius: 40px;
+    animation: frameRotate 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes frameRotate {
+    0% { border-color: rgba(255, 154, 158, 0.5); transform: rotate(0deg); }
+    25% { border-color: rgba(118, 75, 162, 0.5); }
+    50% { border-color: rgba(255, 215, 0, 0.5); }
+    75% { border-color: rgba(255, 154, 158, 0.5); }
+    100% { border-color: rgba(118, 75, 162, 0.5); transform: rotate(360deg); }
+}
+
+/* Texto do nome com efeito neon */
+.nome_gato {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--secondary);
+    font-size: 2.5rem;
+    font-weight: 800;
+    padding: 25px 40px;
+    border-radius: 60px;
+    box-shadow: var(--shadow-md), var(--shadow-glow);
+    animation: textAppear 0.8s ease-out 0.3s both;
+    text-align: center;
+    max-width: 700px;
+    margin: 30px auto;
+    position: relative;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.nome_gato span {
+    display: inline-block;
+    animation: bounceLetter 0.5s ease infinite;
+    animation-delay: calc(0.1s * var(--i));
+}
+
+@keyframes bounceLetter {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Mensagens flash com efeito */
+.flash-messages {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.flash-message {
+    background: linear-gradient(135deg, #ff6b6b, #c92a2a);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 50px;
+    margin-bottom: 15px;
+    animation: messageSlide 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: var(--shadow-md), 0 0 30px rgba(255, 107, 107, 0.5);
+    text-align: center;
+    font-weight: 600;
+    position: relative;
+    border-left: 10px solid #ffd700;
+    font-size: 1.1rem;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes messageSlide {
+    0% {
+        opacity: 0;
+        transform: translateX(-200px) rotate(-10deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+/* Loading animation premium */
+@keyframes premiumLoading {
+    0% {
+        transform: scale(1) rotateY(0deg);
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        transform: scale(1.2) rotateY(180deg);
+        filter: hue-rotate(180deg);
+    }
+    100% {
+        transform: scale(1) rotateY(360deg);
+        filter: hue-rotate(360deg);
+    }
+}
+
+img[src=""] {
+    animation: premiumLoading 2s ease-in-out infinite;
+    border: 5px solid var(--primary);
+    opacity: 0.8;
+    box-shadow: 0 0 100px var(--primary);
+}
+
+/* Efeito de cursor personalizado */
+body {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text x="0" y="20" font-size="20">🐱</text></svg>') 12 12, auto;
+}
+
+button, input, .imagem_gato {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text x="0" y="20" font-size="20">🐾</text></svg>') 12 12, pointer;
+}
+
+/* Media queries para responsividade premium */
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 4rem;
+    }
+    
+    h1::before, h1::after {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 3rem;
+    }
+    
+    h1::before, h1::after {
+        display: none;
+    }
+    
+    form {
+        padding: 40px 20px;
+    }
+    
+    form::before, form::after {
+        font-size: 60px;
+        top: -40px;
+    }
+    
+    .nome_gato {
+        font-size: 2rem;
+        padding: 20px 25px;
+    }
+    
+    .whiskers {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .imagem_gato {
+        max-width: 280px;
+    }
+    
+    .nome_gato {
+        font-size: 1.5rem;
+        padding: 15px 20px;
+    }
+    
+    button {
+        font-size: 1.1rem;
+        padding: 15px 25px;
+    }
+    
+    input[type="text"] {
+        padding: 15px 20px 15px 50px;
+        font-size: 1rem;
+    }
+}
+
+/* Efeito de confete quando o gato aparece */
+@keyframes confetti {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.imagem_gato:not([src=""]) ~ .confetti {
+    display: block;
+}
+
+.confetti {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti i {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: confetti 3s ease-out forwards;
+}
