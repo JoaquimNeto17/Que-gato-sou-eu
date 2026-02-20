@@ -2,250 +2,40 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="../static/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
     <title>Que Gato Sou Eu?</title>
 </head>
 <body>
     <h1>Que gato sou eu?</h1>
+    
     <form action="/cat" method="post">
-        <input type="text" name="nome" placeholder="Informe o seu nome">
+        <div class="input-group">
+            <input type="text" name="nome" placeholder="Informe o seu nome" required>
+        </div>
         <button type="submit">Localizar o gato</button>
     </form>
 
     <hr>
-    {% if url_imagem %}    
-        <img src="{{url_imagem}}" class="imagem_gato" />
-        <p class="nome_gato">{{nome}}, esse gato é você!</p>
-    {% else %}
-        <img src="../static/gato.jfif" alt="imagem_gato" />
-    {% endif %}
+
+    <div class="image-container">
+        {% if url_imagem %}
+            <img src="{{ url_imagem }}" alt="Foto do gato" class="imagem_gato">
+            <p class="nome_gato">{{ nome }}, esse gato é você!</p>
+        {% else %}
+            <img src="../static/gato.jfif" alt="Imagem padrão de gato" class="imagem_gato">
+        {% endif %}
+    </div>
+
+    <!-- Flash messages section (opcional, se você usa flash messages) -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
 </body>
 </html>
-
-<!-- JavaScript para animações e efeitos -->
-<script>
-    // Classe principal para gerenciar todas as animações
-    class CatSiteAnimations {
-        constructor() {
-            this.emojis = ['🐱', '🐈', '🐾', '😺', '😸', '😹', '😻', '😼', '😽', '🙀', '😿', '😾'];
-            this.init();
-        }
-
-        init() {
-            this.createParticles();
-            this.createCatRings();
-            this.createCatEars();
-            this.createWhiskers();
-            this.setupImageObserver();
-            this.setupLetterAnimation();
-            this.setupFormEffects();
-            this.setupInputEffects();
-        }
-
-        // Partículas flutuantes
-        createParticles() {
-            const particlesDiv = document.createElement('div');
-            particlesDiv.className = 'particles';
-            document.body.prepend(particlesDiv);
-
-            for (let i = 0; i < 40; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
-                particle.style.animationDelay = Math.random() * 10 + 's';
-                particle.style.fontSize = (Math.random() * 30 + 20) + 'px';
-                particle.textContent = this.emojis[Math.floor(Math.random() * this.emojis.length)];
-                particlesDiv.appendChild(particle);
-            }
-        }
-
-        // Anéis ao redor do título
-        createCatRings() {
-            const h1 = document.querySelector('h1');
-            if (!h1) return;
-
-            const ringLeft = document.createElement('span');
-            ringLeft.className = 'cat-ring-left';
-            ringLeft.textContent = '🐱';
-            
-            const ringRight = document.createElement('span');
-            ringRight.className = 'cat-ring-right';
-            ringRight.textContent = '🐱';
-            
-            h1.appendChild(ringLeft);
-            h1.appendChild(ringRight);
-        }
-
-        // Orelhas do gato no formulário
-        createCatEars() {
-            const form = document.querySelector('form');
-            if (!form) return;
-
-            const earLeft = document.createElement('span');
-            earLeft.className = 'cat-ear-left';
-            earLeft.textContent = '🐱';
-            
-            const earRight = document.createElement('span');
-            earRight.className = 'cat-ear-right';
-            earRight.textContent = '🐱';
-            
-            form.appendChild(earLeft);
-            form.appendChild(earRight);
-        }
-
-        // Bigodes 3D
-        createWhiskers() {
-            const form = document.querySelector('form');
-            if (!form) return;
-
-            const whiskers = document.createElement('div');
-            whiskers.className = 'whiskers';
-            
-            for (let i = 0; i < 4; i++) {
-                const whisker = document.createElement('div');
-                whisker.className = 'whisker';
-                whiskers.appendChild(whisker);
-            }
-            
-            form.appendChild(whiskers);
-        }
-
-        // Ícone no input
-        setupInputEffects() {
-            const input = document.querySelector('input[type="text"]');
-            if (!input) return;
-
-            const inputGroup = document.createElement('div');
-            inputGroup.className = 'input-group';
-            
-            input.parentNode.insertBefore(inputGroup, input);
-            inputGroup.appendChild(input);
-            
-            const icon = document.createElement('span');
-            icon.className = 'input-icon';
-            icon.textContent = '🐾';
-            inputGroup.appendChild(icon);
-        }
-
-        // Efeitos no formulário
-        setupFormEffects() {
-            const form = document.querySelector('form');
-            if (!form) return;
-
-            form.addEventListener('mouseenter', () => {
-                this.createPawPrints(form);
-            });
-        }
-
-        // Pegadas temporárias
-        createPawPrints(element) {
-            for (let i = 0; i < 5; i++) {
-                setTimeout(() => {
-                    const paw = document.createElement('span');
-                    paw.textContent = '🐾';
-                    paw.style.position = 'absolute';
-                    paw.style.left = Math.random() * 100 + '%';
-                    paw.style.bottom = '-20px';
-                    paw.style.fontSize = '20px';
-                    paw.style.animation = 'pawAppear 0.5s ease-out forwards';
-                    element.appendChild(paw);
-                    
-                    setTimeout(() => paw.remove(), 1000);
-                }, i * 200);
-            }
-        }
-
-        // Observar mudanças na imagem para confetes
-        setupImageObserver() {
-            const img = document.querySelector('.imagem_gato');
-            if (!img) return;
-
-            const observer = new MutationObserver((mutations) => {
-                mutations.forEach((mutation) => {
-                    if (mutation.type === 'attributes' && mutation.attributeName === 'src') {
-                        if (mutation.target.src && !mutation.target.src.includes('""')) {
-                            this.createConfetti();
-                        }
-                    }
-                });
-            });
-            
-            observer.observe(img, { attributes: true });
-        }
-
-        // Confetes
-        createConfetti() {
-            let confetti = document.querySelector('.confetti');
-            if (!confetti) {
-                confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                document.body.appendChild(confetti);
-            }
-            
-            confetti.classList.add('show');
-            confetti.innerHTML = '';
-            
-            const confettiEmojis = ['🎉', '🎊', '🐱', '🐈', '✨', '🌟', '⭐', '🎈'];
-            
-            for (let i = 0; i < 60; i++) {
-                const piece = document.createElement('div');
-                piece.className = 'confetti-piece';
-                piece.style.left = Math.random() * 100 + '%';
-                piece.style.animationDelay = Math.random() * 2 + 's';
-                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
-                piece.style.fontSize = (Math.random() * 20 + 20) + 'px';
-                piece.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
-                confetti.appendChild(piece);
-            }
-            
-            setTimeout(() => {
-                confetti.classList.remove('show');
-            }, 5000);
-        }
-
-        // Animação das letras do nome
-        setupLetterAnimation() {
-            const nomeGato = document.querySelector('.nome_gato');
-            if (!nomeGato) return;
-
-            const text = nomeGato.textContent;
-            if (text.includes(',')) {
-                nomeGato.innerHTML = '';
-                [...text].forEach((char, i) => {
-                    const span = document.createElement('span');
-                    span.className = 'letter';
-                    span.textContent = char;
-                    span.style.animationDelay = (i * 0.05) + 's';
-                    nomeGato.appendChild(span);
-                });
-            }
-        }
-    }
-
-    // Inicializar quando o DOM estiver pronto
-    document.addEventListener('DOMContentLoaded', () => {
-        window.catSite = new CatSiteAnimations();
-    });
-
-    // Adicionar estilo para animação das pegadas
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes pawAppear {
-            0% {
-                opacity: 0;
-                transform: translateY(20px) scale(0);
-            }
-            50% {
-                opacity: 1;
-                transform: translateY(0) scale(1.2);
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-20px) scale(0);
-            }
-        }
-    `;
-    document.head.appendChild(style);
-</script>
